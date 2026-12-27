@@ -1,0 +1,16 @@
+{
+  "name": "Gestão — Superposição Engenharia",
+  "short_name": "Gestão SP",
+  "description": "Sistema de gestão interno da Superposição Engenharia.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14233F",
+  "theme_color": "#14233F",
+  "lang": "pt-BR",
+  "icons": [
+    {"src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
