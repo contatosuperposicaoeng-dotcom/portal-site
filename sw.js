@@ -21,7 +21,7 @@ self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { texto: e.data ? e.data.text() : "" }; }
   e.waitUntil(self.registration.showNotification(d.titulo || "Superposição Engenharia", {
-    body: d.texto || "", icon: "icone-192.png", badge: "favicon.png", data: { url: "./" }, lang: "pt-BR",
+    body: d.texto || "", icon: "portal-cliente-192.png", badge: "favicon.png", data: { url: "./" }, lang: "pt-BR",
   }));
 });
 self.addEventListener("notificationclick", (e) => {
