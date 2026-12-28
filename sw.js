@@ -1,8 +1,8 @@
 // Service worker mínimo: permite instalar o portal como aplicativo.
 // Não guarda dados do cliente; só a casca da página (ícones e esta tela).
 // Também mostra os avisos no celular (push) enviados pelo sistema.
-const CACHE = "portal-superposicao-v3";
-const ARQUIVOS = ["./", "./index.html", "./manifest.json", "./icone-192.png", "./icone-512.png", "./favicon.png"];
+const CACHE = "portal-superposicao-v4";
+const ARQUIVOS = ["./", "./index.html", "./manifest.json", "./portal-cliente-192.png", "./portal-cliente-512.png", "./favicon.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
 });
