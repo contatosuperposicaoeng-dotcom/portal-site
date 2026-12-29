@@ -48,7 +48,7 @@
   </div>
 
   <div id="avisos">
-    <span>🔔 Quer receber um aviso no celular quando sair documento novo ou a visita for marcada?</span>
+    <span id="texto-avisos">🔔 Quer receber um aviso no celular quando sair documento novo ou a visita for marcada?</span>
     <button id="btn-push">Ativar avisos</button>
     <button id="btn-push-fechar" aria-label="Agora não">✕</button>
   </div>
@@ -105,8 +105,17 @@
     if (!ORIGEM_PORTAL.test(e.origin) || !e.data || e.data.tipo !== "sp-push" || !e.data.chave) return;
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
     pedidoPush = { fonte: e.source, origem: e.origin, chave: e.data.chave };
+    if (e.data.forcar) { try { localStorage.removeItem("avisos_fechado"); } catch (_) {} }
     if (Notification.permission === "granted") { try { await inscrever(); } catch (_) {} return; }
-    if (Notification.permission === "denied") return;
+    if (Notification.permission === "denied") {
+      if (e.data.forcar) {
+        document.getElementById("texto-avisos").innerHTML =
+          "As notificações estão <b>bloqueadas</b> neste celular. Libere em Configurações → Apps → Portal do Cliente → Notificações.";
+        document.getElementById("btn-push").style.display = "none";
+        caixa.style.display = "none"; faixa.style.display = "flex";
+      }
+      return;
+    }
     let fechado = false;
     try { fechado = localStorage.getItem("avisos_fechado") === "1"; } catch (_) {}
     if (!fechado) { caixa.style.display = "none"; faixa.style.display = "flex"; }
